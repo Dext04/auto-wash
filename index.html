@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShineX Auto Wash | Premium Car Care</title>
+  <meta name="description" content="Premium auto detailing and car wash. Hand wash, full detail, ceramic coating and more. Your car deserves the best.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#0A0F1E;
+      --navy2:#0F1629;
+      --blue:#1E3A5F;
+      --accent:#00B4D8;
+      --accent2:#0096C7;
+      --silver:#C8D6E5;
+      --gold:#F4A261;
+      --text:#E8F0FE;
+      --muted:#7B8FAE;
+      --border:rgba(0,180,216,0.15);
+      --grad:linear-gradient(135deg,#00B4D8 0%,#0096C7 50%,#0077B6 100%);
+      --grad2:linear-gradient(135deg,#0A0F1E 0%,#0F1629 100%);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden}
+    h1,h2,h3{font-family:'Barlow Condensed',sans-serif;letter-spacing:0.5px}
+
+    /* PARTICLES */
+    #rain{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .drop{position:absolute;width:1px;background:linear-gradient(180deg,transparent,rgba(0,180,216,0.4));animation:fall linear infinite;opacity:0}
+    @keyframes fall{0%{transform:translateY(-100px);opacity:0}10%{opacity:1}90%{opacity:0.3}100%{transform:translateY(110vh);opacity:0}}
+
+    /* NAV */
+    nav{position:fixed;top:0;width:100%;z-index:1000;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s}
+    nav.scrolled{background:rgba(10,15,30,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:0 4px 30px rgba(0,180,216,0.08)}
+    .nav-logo{text-decoration:none;display:flex;align-items:center;gap:10px}
+    .logo-icon{width:38px;height:38px;background:var(--grad);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+    .logo-text{font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;color:var(--text);letter-spacing:2px;text-transform:uppercase}
+    .logo-text span{color:var(--accent)}
+    .nav-links{display:flex;gap:32px;list-style:none}
+    .nav-links a{text-decoration:none;color:var(--muted);font-size:0.82rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s}
+    .nav-links a:hover{color:var(--accent)}
+    .nav-cta{background:var(--grad);color:white;padding:10px 24px;border-radius:4px;text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:all 0.3s;box-shadow:0 4px 20px rgba(0,180,216,0.3)}
+    .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(0,180,216,0.45)}
+    .hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+    .hamburger span{width:22px;height:2px;background:var(--text);display:block;border-radius:2px;transition:all 0.3s}
+    .mob-menu{display:none;position:fixed;inset:0;background:var(--navy);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:36px}
+    .mob-menu.open{display:flex}
+    .mob-menu a{font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:3px;text-transform:uppercase;transition:color 0.3s}
+    .mob-menu a:hover{color:var(--accent)}
+    .mob-close{position:absolute;top:20px;right:5%;background:none;border:none;color:var(--muted);font-size:1.8rem;cursor:pointer}
+
+    /* HERO */
+    .hero{min-height:100vh;display:flex;align-items:center;padding:100px 5% 80px;position:relative;overflow:hidden;
+      background:linear-gradient(135deg,#0A0F1E 0%,#0D1528 40%,#0A1830 70%,#091420 100%)}
+    .hero::before{content:'';position:absolute;top:0;right:0;width:65%;height:100%;
+      background:radial-gradient(ellipse at 70% 40%,rgba(0,180,216,0.1) 0%,transparent 65%);pointer-events:none}
+    .hero::after{content:'';position:absolute;bottom:0;left:0;width:50%;height:60%;
+      background:radial-gradient(ellipse at 30% 80%,rgba(0,119,182,0.08) 0%,transparent 65%);pointer-events:none}
+    .hero-inner{position:relative;z-index:2;max-width:640px}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px}
+    .eyebrow-bar{width:36px;height:2px;background:var(--accent)}
+    .eyebrow-txt{font-size:0.72rem;color:var(--accent);font-weight:600;letter-spacing:3px;text-transform:uppercase}
+    .hero h1{font-size:clamp(3.5rem,6vw,6rem);font-weight:900;line-height:0.95;text-transform:uppercase;margin-bottom:6px}
+    .hero h1 .hl{color:var(--accent);display:block}
+    .hero h1 .sub-hl{font-size:60%;color:var(--silver);letter-spacing:4px;font-weight:600}
+    .hero-desc{font-size:1rem;color:var(--muted);line-height:1.85;margin:24px 0 36px;max-width:480px;font-weight:300}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
+    .btn-primary{background:var(--grad);color:white;padding:15px 36px;border-radius:4px;text-decoration:none;
+      font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+      transition:all 0.3s;box-shadow:0 8px 28px rgba(0,180,216,0.35)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(0,180,216,0.5)}
+    .btn-ghost{color:var(--text);border:1.5px solid rgba(200,214,229,0.25);padding:14px 32px;border-radius:4px;text-decoration:none;
+      font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+      transition:all 0.3s}
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .hero-stats{display:flex;gap:40px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--border)}
+    .hstat-n{font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:800;color:var(--accent);line-height:1}
+    .hstat-l{font-size:0.72rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+    /* Hero car visual */
+    .hero-visual{position:absolute;right:-2%;top:50%;transform:translateY(-50%);width:52%;max-width:700px;z-index:1;pointer-events:none}
+    .car-wrap{position:relative}
+    .car-body{width:100%;height:300px;background:linear-gradient(135deg,rgba(30,58,95,0.4) 0%,rgba(10,15,30,0.2) 100%);
+      border-radius:60px;border:1px solid rgba(0,180,216,0.1);display:flex;align-items:center;justify-content:center;font-size:10rem;
+      box-shadow:0 0 80px rgba(0,180,216,0.08),inset 0 1px 0 rgba(255,255,255,0.05)}
+    .shine-line{position:absolute;top:0;left:0;right:0;height:100%;background:linear-gradient(90deg,transparent 0%,rgba(0,180,216,0.06) 50%,transparent 100%);
+      animation:shine 3s ease-in-out infinite;border-radius:60px}
+    @keyframes shine{0%,100%{transform:translateX(-100%)}50%{transform:translateX(100%)}}
+    .water-drop{position:absolute;width:6px;height:10px;background:rgba(0,180,216,0.6);border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation:drip 2s ease-in infinite}
+    .wd1{top:20%;left:20%;animation-delay:0s}
+    .wd2{top:15%;left:50%;animation-delay:0.6s}
+    .wd3{top:25%;right:25%;animation-delay:1.2s}
+    @keyframes drip{0%{transform:translateY(-20px);opacity:0}20%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+
+    /* URGENCY */
+    .urgency{background:linear-gradient(90deg,rgba(0,180,216,0.12) 0%,rgba(0,119,182,0.08) 100%);
+      border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+      padding:14px 5%;display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+    .u-item{display:flex;align-items:center;gap:10px;font-size:0.82rem;color:var(--muted)}
+    .u-dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 8px #4ADE80;animation:udot 1.8s infinite;flex-shrink:0}
+    @keyframes udot{0%,100%{box-shadow:0 0 4px #4ADE80}50%{box-shadow:0 0 14px #4ADE80,0 0 24px rgba(74,222,128,0.3)}}
+    .u-item strong{color:var(--accent)}
+
+    /* SERVICES */
+    .services{padding:100px 5%;background:var(--navy2);position:relative;z-index:1}
+    .sec-head{text-align:center;margin-bottom:64px}
+    .sec-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px}
+    .sec-tag::before,.sec-tag::after{content:'';width:30px;height:1px;background:var(--accent)}
+    .sec-tag span{font-size:0.68rem;color:var(--accent);font-weight:600;letter-spacing:3.5px;text-transform:uppercase}
+    .sec-head h2{font-size:clamp(2.4rem,4vw,3.8rem);font-weight:800;text-transform:uppercase;color:var(--text);line-height:1;margin-bottom:14px}
+    .sec-head h2 em{color:var(--accent);font-style:normal}
+    .sec-head p{color:var(--muted);font-size:0.92rem;max-width:500px;margin:0 auto;line-height:1.9;font-weight:300}
+    .srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;max-width:1200px;margin:0 auto}
+    .srv-card{background:rgba(15,22,41,0.8);padding:36px 28px;position:relative;transition:all 0.4s;border:1px solid transparent;cursor:default}
+    .srv-card:hover{background:rgba(20,32,58,0.9);border-color:rgba(0,180,216,0.2);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,180,216,0.1)}
+    .srv-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--grad);transition:height 0.4s}
+    .srv-card:hover::before{height:100%}
+    .srv-num{font-family:'Barlow Condensed',sans-serif;font-size:4rem;font-weight:900;color:rgba(0,180,216,0.06);position:absolute;top:16px;right:20px;line-height:1}
+    .srv-icon{font-size:2.4rem;margin-bottom:20px;display:block}
+    .srv-badge{display:inline-block;background:rgba(0,180,216,0.12);color:var(--accent);border:1px solid rgba(0,180,216,0.2);
+      font-size:0.66rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:2px;margin-bottom:16px}
+    .srv-card h3{font-size:1.4rem;font-weight:700;text-transform:uppercase;color:var(--text);margin-bottom:10px;letter-spacing:1px}
+    .srv-card p{font-size:0.85rem;color:var(--muted);line-height:1.8;margin-bottom:20px;font-weight:300}
+    .srv-foot{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--border)}
+    .srv-price{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;color:var(--accent);font-weight:700}
+    .srv-dur{font-size:0.7rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+
+    /* PROCESS */
+    .process{padding:100px 5%;background:var(--navy);position:relative;z-index:1}
+    .process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;max-width:1100px;margin:0 auto;position:relative}
+    .process-steps::before{content:'';position:absolute;top:40px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--border),transparent);z-index:0}
+    .step{text-align:center;padding:0 24px;position:relative;z-index:1}
+    .step-num{width:80px;height:80px;border-radius:50%;background:var(--navy2);border:2px solid var(--border);
+      display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Barlow Condensed',sans-serif;
+      font-size:1.8rem;font-weight:800;color:var(--accent);transition:all 0.3s;position:relative}
+    .step:hover .step-num{border-color:var(--accent);background:rgba(0,180,216,0.08);box-shadow:0 0 24px rgba(0,180,216,0.2)}
+    .step-icon{font-size:2rem;margin-bottom:14px;display:block}
+    .step h3{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text);margin-bottom:8px}
+    .step p{font-size:0.82rem;color:var(--muted);line-height:1.7;font-weight:300}
+
+    /* PRICING */
+    .pricing{padding:100px 5%;background:var(--navy2);position:relative;z-index:1}
+    .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+    .pkg{background:rgba(15,22,41,0.8);border:1px solid var(--border);border-radius:4px;padding:36px;transition:all 0.4s;position:relative;overflow:hidden}
+    .pkg:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,180,216,0.12);border-color:rgba(0,180,216,0.3)}
+    .pkg.popular{border-color:var(--accent);background:rgba(0,180,216,0.04)}
+    .pkg.popular::before{content:'MOST POPULAR';position:absolute;top:0;right:0;background:var(--grad);color:white;
+      font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:2px;padding:6px 16px}
+    .pkg-name{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    .pkg-price{font-family:'Barlow Condensed',sans-serif;font-size:4rem;font-weight:900;color:var(--text);line-height:1;margin-bottom:6px}
+    .pkg-price sup{font-size:1.5rem;vertical-align:super;color:var(--accent)}
+    .pkg-desc{font-size:0.82rem;color:var(--muted);margin-bottom:28px;font-weight:300;line-height:1.6}
+    .pkg-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+    .pkg-features li{font-size:0.85rem;color:var(--silver);display:flex;align-items:center;gap:10px;font-weight:300}
+    .pkg-features li::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0}
+    .pkg-features li.no{color:var(--muted)}
+    .pkg-features li.no::before{content:'✗';color:rgba(123,143,174,0.4)}
+    .pkg-btn{display:block;text-align:center;padding:13px;border-radius:4px;text-decoration:none;
+      font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+      border:1.5px solid var(--border);color:var(--muted);transition:all 0.3s}
+    .pkg-btn:hover,.pkg.popular .pkg-btn{background:var(--grad);border-color:transparent;color:white;box-shadow:0 6px 20px rgba(0,180,216,0.3)}
+
+    /* GALLERY */
+    .gallery{padding:100px 5%;background:var(--navy);position:relative;z-index:1}
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,180px);gap:8px;max-width:1100px;margin:0 auto}
+    .gi{border-radius:4px;overflow:hidden;position:relative;cursor:pointer}
+    .gi:nth-child(1){grid-column:span 2;grid-row:span 2}
+    .gi-inner{width:100%;height:100%;transition:transform 0.5s ease;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+    .gi:hover .gi-inner{transform:scale(1.06)}
+    .gi-ov{position:absolute;inset:0;opacity:0;display:flex;align-items:center;justify-content:center;transition:all 0.35s}
+    .gi:hover .gi-ov{opacity:1;background:linear-gradient(135deg,rgba(0,180,216,0.65),rgba(0,77,131,0.65))}
+    .gi-ov span{color:white;font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;text-align:center}
+    .g1{background:linear-gradient(135deg,#0D2137 0%,#163349 50%,#0F2840 100%)}
+    .g2{background:linear-gradient(135deg,#071828 0%,#0D2437 50%,#091E30 100%)}
+    .g3{background:linear-gradient(135deg,#102030 0%,#182E40 50%,#122535 100%)}
+    .g4{background:linear-gradient(135deg,#0A1E2E 0%,#122A3E 50%,#0C2030 100%)}
+    .g5{background:linear-gradient(135deg,#0E2438 0%,#163040 50%,#102030 100%)}
+    .gi-icon{font-size:2.5rem}
+    .gi-lbl{font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-weight:600}
+
+    /* REVIEWS */
+    .reviews{padding:100px 5%;background:var(--navy2);position:relative;z-index:1}
+    .rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;max-width:1150px;margin:0 auto}
+    .rev{background:rgba(15,22,41,0.8);padding:32px;position:relative;border:1px solid transparent;transition:border-color 0.3s}
+    .rev:hover{border-color:var(--border)}
+    .rev-stars{color:var(--gold);font-size:0.9rem;letter-spacing:3px;margin-bottom:16px}
+    .rev-text{font-size:0.88rem;color:var(--muted);line-height:1.9;margin-bottom:22px;font-weight:300;font-style:italic}
+    .rev-author{display:flex;align-items:center;gap:12px}
+    .rev-av{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+    .ra1{background:linear-gradient(135deg,rgba(0,180,216,0.2),rgba(0,180,216,0.05))}
+    .ra2{background:linear-gradient(135deg,rgba(244,162,97,0.2),rgba(244,162,97,0.05))}
+    .ra3{background:linear-gradient(135deg,rgba(100,200,120,0.2),rgba(100,200,120,0.05))}
+    .ra4{background:linear-gradient(135deg,rgba(180,100,200,0.2),rgba(180,100,200,0.05))}
+    .rev-name{font-weight:600;color:var(--text);font-size:0.9rem}
+    .rev-tag{font-size:0.7rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:400}
+    .rev-quote{position:absolute;top:16px;right:20px;font-size:4rem;color:var(--accent);opacity:0.06;line-height:1}
+
+    /* CONTACT */
+    .contact{padding:100px 5%;background:var(--navy);position:relative;z-index:1}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;max-width:1100px;margin:0 auto;align-items:start}
+    .ci-tag{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .ci-tag::before{content:'';width:28px;height:2px;background:var(--accent)}
+    .ci-tag span{font-size:0.68rem;color:var(--accent);font-weight:600;letter-spacing:3px;text-transform:uppercase}
+    .contact-info h2{font-size:2.6rem;font-weight:800;text-transform:uppercase;color:var(--text);margin-bottom:16px;line-height:1}
+    .contact-info>p{color:var(--muted);font-size:0.9rem;line-height:1.9;margin-bottom:38px;font-weight:300}
+    .ci-list{display:flex;flex-direction:column;gap:20px}
+    .ci-row{display:flex;align-items:flex-start;gap:16px}
+    .ci-ico{width:46px;height:46px;background:rgba(0,180,216,0.08);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;border-radius:4px}
+    .ci-lbl{font-size:0.66rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+    .ci-val{font-size:0.9rem;color:var(--text);font-weight:300;line-height:1.6}
+    .ci-val a{color:var(--text);text-decoration:none;transition:color 0.3s}
+    .ci-val a:hover{color:var(--accent)}
+    .soc{display:flex;gap:10px;margin-top:32px}
+    .soc a{width:42px;height:42px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;text-decoration:none;color:var(--muted);transition:all 0.3s;border-radius:4px}
+    .soc a:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,180,216,0.08)}
+    /* panel */
+    .cpanel{background:rgba(15,22,41,0.8);border:1px solid var(--border);padding:36px}
+    .cpanel h3{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:700;text-transform:uppercase;color:var(--text);margin-bottom:6px;letter-spacing:1px}
+    .cpanel>p{font-size:0.82rem;color:var(--muted);margin-bottom:26px;font-weight:300}
+    .cp-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+    .cp-row:last-of-type{border-bottom:none}
+    .cp-ico{font-size:1rem;width:28px;text-align:center;color:var(--accent)}
+    .cp-txt{font-size:0.87rem;color:var(--muted);font-weight:300}
+    .cp-txt a{color:var(--silver);text-decoration:none;transition:color 0.3s}
+    .cp-txt a:hover{color:var(--accent)}
+    .hours-ttl{font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;color:var(--muted);letter-spacing:3px;text-transform:uppercase;font-weight:600;margin:24px 0 14px}
+    .h-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(0,180,216,0.06);font-size:0.83rem}
+    .h-row:last-child{border-bottom:none}
+    .h-day{color:var(--muted);font-weight:300}
+    .h-time{color:var(--text);font-weight:500}
+    .h-row.today .h-day{color:var(--accent);font-weight:600}
+    .h-row.today .h-time{color:var(--accent)}
+
+    /* FLOATING */
+    .floating{position:fixed;bottom:28px;right:28px;z-index:500;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+    .ft-tip{background:var(--navy2);border:1px solid var(--border);color:var(--text);padding:8px 16px;font-size:0.76rem;font-weight:500;letter-spacing:1px;white-space:nowrap;opacity:0;transform:translateX(8px);transition:all 0.3s;pointer-events:none;border-radius:4px}
+    .floating:hover .ft-tip{opacity:1;transform:translateX(0)}
+    .ft-btn{width:56px;height:56px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;border:none;cursor:pointer;transition:all 0.3s;box-shadow:0 8px 28px rgba(0,180,216,0.4);border-radius:4px}
+    .ft-btn:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 14px 38px rgba(0,180,216,0.55)}
+
+    /* TOASTS */
+    .toast-wrap{position:fixed;bottom:96px;right:28px;z-index:600;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+    .toast{background:var(--navy2);border-left:3px solid var(--accent);border:1px solid var(--border);border-left:3px solid var(--accent);padding:14px 18px;max-width:270px;pointer-events:all;transform:translateX(130%);transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 8px 36px rgba(0,0,0,0.4);border-radius:2px}
+    .toast.show{transform:translateX(0)}
+    .toast-ttl{font-family:'Barlow Condensed',sans-serif;font-size:0.76rem;font-weight:700;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+    .toast-msg{font-size:0.8rem;color:var(--muted);font-weight:300}
+
+    /* FOOTER */
+    footer{background:rgba(5,8,18,1);padding:48px 5% 24px;position:relative;z-index:1;border-top:1px solid var(--border)}
+    .ft-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:28px;padding-bottom:36px;border-bottom:1px solid var(--border)}
+    .ft-brand h3{font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;font-weight:800;text-transform:uppercase;color:var(--text);letter-spacing:3px;margin-bottom:10px}
+    .ft-brand h3 span{color:var(--accent)}
+    .ft-brand p{color:var(--muted);font-size:0.83rem;max-width:280px;line-height:1.8;font-weight:300}
+    .ft-bottom{text-align:center;padding-top:24px;color:rgba(123,143,174,0.4);font-size:0.78rem}
+    .ft-bottom a{color:var(--accent);opacity:0.6;text-decoration:none}
+
+    @media(max-width:960px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.hero{padding-top:100px}.hero-visual{display:none}.contact-grid{grid-template-columns:1fr;gap:44px}.gallery-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:auto}.gi:nth-child(1){grid-column:span 1;grid-row:span 1}}
+    @media(max-width:600px){.hero h1{font-size:3rem}.process-steps::before{display:none}.pricing-grid{grid-template-columns:1fr}.rev-grid{grid-template-columns:1fr}.floating{bottom:18px;right:18px}.toast-wrap{right:14px;bottom:88px}}
+  </style>
+</head>
+<body>
+
+<div id="rain"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🚗</div>
+    <span class="logo-text">Shine<span>X</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="toggleMenu()">✕</button>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-bar"></div>
+      <span class="eyebrow-txt">Premium Auto Care</span>
+    </div>
+    <h1>
+      Your Car.<br>
+      <span class="hl">Showroom</span>
+      <span class="sub-hl">Clean.</span>
+    </h1>
+    <p class="hero-desc">Professional car wash and detailing service that brings out the brilliance in every vehicle. From quick exterior washes to full ceramic coating — we do it right.</p>
+    <div class="hero-btns">
+      <a href="#pricing" class="btn-primary">See Packages</a>
+      <a href="#contact" class="btn-ghost">Call Us</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hstat-n">8,400+</div><div class="hstat-l">Cars Washed</div></div>
+      <div><div class="hstat-n">4.9★</div><div class="hstat-l">Avg Rating</div></div>
+      <div><div class="hstat-n">6 yrs</div><div class="hstat-l">In Business</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="car-wrap">
+      <div class="car-body">
+        🚗
+        <div class="shine-line"></div>
+        <div class="water-drop wd1"></div>
+        <div class="water-drop wd2"></div>
+        <div class="water-drop wd3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<div class="urgency">
+  <div class="u-item"><div class="u-dot"></div><span>Next available: <strong>Today 2:00 PM</strong></span></div>
+  <div class="u-item"><div class="u-dot"></div><span>Only <strong>3 slots</strong> remaining today</span></div>
+  <div class="u-item"><div class="u-dot"></div><span><strong>James</strong> just booked a Full Detail</span></div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-head">
+    <div class="sec-tag"><span>What We Offer</span></div>
+    <h2>Our <em>Services</em></h2>
+    <p>From express washes to full paint correction — every service is performed with precision and care by our certified technicians.</p>
+  </div>
+  <div class="srv-grid">
+    <div class="srv-card"><div class="srv-num">01</div><span class="srv-badge">Express</span><span class="srv-icon">💧</span><h3>Exterior Wash</h3><p>Full exterior hand wash, wheel clean, tire dressing, and blow dry. Fast, thorough, and flawless every time.</p><div class="srv-foot"><span class="srv-price">from $25</span><span class="srv-dur">30 min</span></div></div>
+    <div class="srv-card"><div class="srv-num">02</div><span class="srv-badge">Popular</span><span class="srv-icon">✨</span><h3>Interior Detail</h3><p>Full vacuum, dashboard wipe-down, leather conditioning, glass cleaning, and deodorising. Clean like new.</p><div class="srv-foot"><span class="srv-price">from $65</span><span class="srv-dur">90 min</span></div></div>
+    <div class="srv-card"><div class="srv-num">03</div><span class="srv-badge">Full Service</span><span class="srv-icon">🚗</span><h3>Full Detail</h3><p>Complete inside and out. Hand wash, clay bar, polish, interior deep clean, and final protection wax.</p><div class="srv-foot"><span class="srv-price">from $120</span><span class="srv-dur">3–4 hrs</span></div></div>
+    <div class="srv-card"><div class="srv-num">04</div><span class="srv-badge">Premium</span><span class="srv-icon">🛡️</span><h3>Ceramic Coating</h3><p>Professional-grade ceramic coating that protects your paint for years. Hydrophobic, scratch-resistant, and stunning.</p><div class="srv-foot"><span class="srv-price">from $450</span><span class="srv-dur">Full day</span></div></div>
+    <div class="srv-card"><div class="srv-num">05</div><span class="srv-icon">🪟</span><h3>Paint Correction</h3><p>Remove swirl marks, scratches, and oxidation. Multi-stage machine polishing that restores factory-finish paint.</p><div class="srv-foot"><span class="srv-price">from $200</span><span class="srv-dur">4–6 hrs</span></div></div>
+    <div class="srv-card"><div class="srv-num">06</div><span class="srv-icon">🏎️</span><h3>Engine Bay Clean</h3><p>Safe, professional engine bay degreasing and detailing. Leaves your engine bay looking factory fresh and protected.</p><div class="srv-foot"><span class="srv-price">from $80</span><span class="srv-dur">60 min</span></div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="sec-head">
+    <div class="sec-tag"><span>How It Works</span></div>
+    <h2>Our <em>Process</em></h2>
+    <p>Simple, transparent, and professional. Here's what to expect when you bring your car to ShineX.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step"><div class="step-num">01</div><span class="step-icon">📞</span><h3>Contact Us</h3><p>Call, text, or message us to discuss your needs and schedule your appointment.</p></div>
+    <div class="step"><div class="step-num">02</div><span class="step-icon">🔍</span><h3>Inspection</h3><p>We inspect your vehicle and confirm the service plan before we begin any work.</p></div>
+    <div class="step"><div class="step-num">03</div><span class="step-icon">🧴</span><h3>Deep Clean</h3><p>Our certified technicians carry out the full treatment using premium products.</p></div>
+    <div class="step"><div class="step-num">04</div><span class="step-icon">🏆</span><h3>Final Check</h3><p>Quality inspection before handover. We don't release a car unless it meets our standards.</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="sec-head">
+    <div class="sec-tag"><span>Transparent Pricing</span></div>
+    <h2>Choose Your <em>Package</em></h2>
+    <p>No hidden fees. No surprises. Just clear pricing for exceptional results.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pkg">
+      <div class="pkg-name">Basic Wash</div>
+      <div class="pkg-price"><sup>$</sup>25</div>
+      <div class="pkg-desc">The essentials. Quick and clean.</div>
+      <ul class="pkg-features">
+        <li>Exterior hand wash</li>
+        <li>Wheel & tyre clean</li>
+        <li>Blow dry & windows</li>
+        <li class="no">Interior vacuum</li>
+        <li class="no">Polish & wax</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Book Basic</a>
+    </div>
+    <div class="pkg popular">
+      <div class="pkg-name">Full Detail</div>
+      <div class="pkg-price"><sup>$</sup>120</div>
+      <div class="pkg-desc">Inside and out. Our most popular.</div>
+      <ul class="pkg-features">
+        <li>Complete exterior wash</li>
+        <li>Interior deep clean</li>
+        <li>Clay bar treatment</li>
+        <li>Hand polish & wax</li>
+        <li class="no">Ceramic coating</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Book Full Detail</a>
+    </div>
+    <div class="pkg">
+      <div class="pkg-name">Ceramic Pro</div>
+      <div class="pkg-price"><sup>$</sup>450</div>
+      <div class="pkg-desc">Maximum protection. Lasting results.</div>
+      <ul class="pkg-features">
+        <li>Full detail included</li>
+        <li>Paint correction</li>
+        <li>Ceramic coating application</li>
+        <li>5-year protection warranty</li>
+        <li>Aftercare kit included</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Book Ceramic</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="sec-head">
+    <div class="sec-tag"><span>Our Work</span></div>
+    <h2>Before & <em>After</em></h2>
+    <p>Results speak louder than words. Here's a selection of transformations from our team.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gi"><div class="gi-inner g1"><span class="gi-icon">🚗</span><span class="gi-lbl">Full Detail</span></div><div class="gi-ov"><span>Complete Full Detail</span></div></div>
+    <div class="gi"><div class="gi-inner g2"><span class="gi-icon">✨</span><span class="gi-lbl">Ceramic</span></div><div class="gi-ov"><span>Ceramic Coating</span></div></div>
+    <div class="gi"><div class="gi-inner g3"><span class="gi-icon">🪟</span><span class="gi-lbl">Paint Correct</span></div><div class="gi-ov"><span>Paint Correction</span></div></div>
+    <div class="gi"><div class="gi-inner g4"><span class="gi-icon">🏎️</span><span class="gi-lbl">Engine Bay</span></div><div class="gi-ov"><span>Engine Bay Detail</span></div></div>
+    <div class="gi"><div class="gi-inner g5"><span class="gi-icon">💧</span><span class="gi-lbl">Exterior</span></div><div class="gi-ov"><span>Exterior Wash</span></div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="sec-head">
+    <div class="sec-tag"><span>Client Reviews</span></div>
+    <h2>What Clients <em>Say</em></h2>
+    <p>Over 8,400 satisfied customers. Here's what some of them had to say.</p>
+  </div>
+  <div class="rev-grid">
+    <div class="rev"><span class="rev-quote">"</span><div class="rev-stars">★★★★★</div><p class="rev-text">Brought my car in for a full detail and I was blown away. Looked better than the day I bought it. The team is professional, thorough, and genuinely passionate about what they do.</p><div class="rev-author"><div class="rev-av ra1">👨</div><div><div class="rev-name">James Mitchell</div><div class="rev-tag">Full Detail</div></div></div></div>
+    <div class="rev"><span class="rev-quote">"</span><div class="rev-stars">★★★★★</div><p class="rev-text">The ceramic coating is absolutely worth every penny. Water just sheets off the paint now and it looks incredible under sunlight. Best investment I've made for my car.</p><div class="rev-author"><div class="rev-av ra2">👩</div><div><div class="rev-name">Sarah Chen</div><div class="rev-tag">Ceramic Coating</div></div></div></div>
+    <div class="rev"><span class="rev-quote">"</span><div class="rev-stars">★★★★★</div><p class="rev-text">They removed swirl marks I thought were permanent. The paint correction service is magic. I've been going to ShineX for 3 years now and I won't go anywhere else.</p><div class="rev-author"><div class="rev-av ra3">👨</div><div><div class="rev-name">Marcus Davis</div><div class="rev-tag">Paint Correction</div></div></div></div>
+    <div class="rev"><span class="rev-quote">"</span><div class="rev-stars">★★★★★</div><p class="rev-text">Quick, professional, and reasonably priced. I use the express wash every week and my car always comes out spotless. The team remembers my name and preferences — excellent service.</p><div class="rev-author"><div class="rev-av ra4">👩</div><div><div class="rev-name">Lisa Thompson</div><div class="rev-tag">Weekly Wash</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="ci-tag"><span>Get in Touch</span></div>
+      <h2>Ready to Book?</h2>
+      <p>Call us, send a message, or stop by. We're ready to make your car shine. No appointment always welcome for express washes.</p>
+      <div class="ci-list">
+        <div class="ci-row"><div class="ci-ico">📞</div><div><div class="ci-lbl">Phone</div><div class="ci-val"><a href="tel:+12125550199">+1 (212) 555-0199</a></div></div></div>
+        <div class="ci-row"><div class="ci-ico">✉️</div><div><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:hello@shinexauto.com">hello@shinexauto.com</a></div></div></div>
+        <div class="ci-row"><div class="ci-ico">📍</div><div><div class="ci-lbl">Address</div><div class="ci-val">88 Motor Drive, Bay 4<br>New York, NY 10018</div></div></div>
+        <div class="ci-row"><div class="ci-ico">📱</div><div><div class="ci-lbl">WhatsApp</div><div class="ci-val"><a href="https://wa.me/12125550199">Message us on WhatsApp</a></div></div></div>
+      </div>
+      <div class="soc">
+        <a href="#" title="Instagram">📷</a>
+        <a href="#" title="Facebook">📘</a>
+        <a href="#" title="TikTok">🎵</a>
+        <a href="#" title="Google">🔍</a>
+      </div>
+    </div>
+    <div>
+      <div class="cpanel">
+        <h3>ShineX Auto Wash</h3>
+        <p>Drive in anytime during business hours — no booking required for basic washes.</p>
+        <div class="cp-row"><span class="cp-ico">📍</span><span class="cp-txt">88 Motor Drive, Bay 4, New York, NY 10018</span></div>
+        <div class="cp-row"><span class="cp-ico">📞</span><span class="cp-txt"><a href="tel:+12125550199">+1 (212) 555-0199</a></span></div>
+        <div class="cp-row"><span class="cp-ico">✉️</span><span class="cp-txt"><a href="mailto:hello@shinexauto.com">hello@shinexauto.com</a></span></div>
+        <div class="hours-ttl">Business Hours</div>
+        <div class="h-row"><span class="h-day">Monday</span><span class="h-time">08:00 — 18:00</span></div>
+        <div class="h-row"><span class="h-day">Tuesday</span><span class="h-time">08:00 — 18:00</span></div>
+        <div class="h-row"><span class="h-day">Wednesday</span><span class="h-time">08:00 — 18:00</span></div>
+        <div class="h-row today"><span class="h-day">Tuesday ← Today</span><span class="h-time">08:00 — 18:00</span></div>
+        <div class="h-row"><span class="h-day">Thursday</span><span class="h-time">08:00 — 18:00</span></div>
+        <div class="h-row"><span class="h-day">Friday</span><span class="h-time">08:00 — 18:00</span></div>
+        <div class="h-row"><span class="h-day">Saturday</span><span class="h-time">08:00 — 17:00</span></div>
+        <div class="h-row"><span class="h-day">Sunday</span><span class="h-time">09:00 — 15:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-top">
+    <div class="ft-brand">
+      <h3>Shine<span>X</span></h3>
+      <p>Premium auto care for drivers who take pride in their vehicle. Professional results, every time.</p>
+    </div>
+  </div>
+  <div class="ft-bottom"><p>© 2025 ShineX Auto Wash. All rights reserved. | <a href="#">Privacy</a> | <a href="#">Terms</a></p></div>
+</footer>
+
+<div class="floating">
+  <span class="ft-tip">📞 Call to Book</span>
+  <a href="tel:+12125550199" class="ft-btn">📞</a>
+</div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+  // RAIN DROPS
+  const rain = document.getElementById('rain');
+  for(let i=0;i<25;i++){
+    const d=document.createElement('div');d.className='drop';
+    const h=Math.random()*120+40;
+    d.style.cssText=`left:${Math.random()*100}%;height:${h}px;animation-duration:${Math.random()*4+3}s;animation-delay:${Math.random()*6}s`;
+    rain.appendChild(d);
+  }
+
+  // NAV
+  const nav=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>50));
+
+  // MENU
+  function toggleMenu(){document.getElementById('mobMenu').classList.toggle('open')}
+
+  // TOASTS
+  const toasts=[
+    {t:'🚗 Just Booked',m:'James reserved a Full Detail for today'},
+    {t:'✨ Completed',m:'Sarah\'s ceramic coating is ready for pickup'},
+    {t:'⭐ New Review',m:'"Best car wash in the city!" — Marcus D.'},
+    {t:'🔥 Popular',m:'Full Detail slots are filling up fast this week'},
+    {t:'🚗 New Booking',m:'Lisa booked her weekly express wash'},
+    {t:'💧 Tip',m:'Ceramic coating protects for up to 5 years!'},
+  ];
+  let ti=0;
+  function showToast(){
+    const n=toasts[ti++%toasts.length];
+    const c=document.getElementById('toastWrap');
+    const t=document.createElement('div');
+    t.className='toast';
+    t.innerHTML=`<div class="toast-ttl">${n.t}</div><div class="toast-msg">${n.m}</div>`;
+    c.appendChild(t);
+    setTimeout(()=>t.classList.add('show'),80);
+    setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),450)},4500);
+  }
+  setTimeout(()=>showToast(),2500);
+  setInterval(showToast,9000);
+</script>
+</body>
+</html>
